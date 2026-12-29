@@ -73,6 +73,14 @@ jobs:
           path: device
           submodules: recursive
 
+      - name: apply dual-boot unixnu 96 GiB storage patch
+        run: |
+          git -C device/drivers/ShengUfs apply "$PWD/device/patches/unixnu-96gib-storage.patch"
+          grep -q 'static const char wanted\[\] = "unixnu";' device/drivers/ShengUfs/RootLayout.h
+          grep -q 'expectedFirst = 38841088;' device/drivers/ShengUfs/RootLayout.h
+          grep -q 'expectedLast = 64006911;' device/drivers/ShengUfs/RootLayout.h
+          git -C device/drivers/ShengUfs diff --stat
+
       - name: resolve refs and build paths
         id: refs
         env:
